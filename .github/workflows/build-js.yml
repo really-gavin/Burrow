@@ -1,0 +1,50 @@
+name: Build JS bundle
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "js/**"
+      - ".github/workflows/build-js.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: oven-sh/setup-bun@v2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install and build
+        working-directory: js
+        run: |
+          bun install --frozen-lockfile
+          bun run build --release-branch=main --build-minify
+
+      - name: Publish to the builds branch
+        run: |
+          mkdir -p /tmp/out && cp js/dist/* /tmp/out/
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          if git ls-remote --exit-code --heads origin builds >/dev/null; then
+            git fetch origin builds
+            git switch -f builds
+          else
+            git switch --orphan builds
+          fi
+          git rm -rf --quiet . || true
+          git clean -fdx
+          cp /tmp/out/burrow.js /tmp/out/burrow.min.js .
+          git add burrow.js burrow.min.js
+          git commit -m "Build ${GITHUB_SHA::7}" || exit 0
+          git push origin builds

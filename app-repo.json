@@ -1,0 +1,30 @@
+{
+  "name": "Burrow App Repo",
+  "identifier": "io.github.really-gavin.burrow",
+  "iconURL": "https://raw.githubusercontent.com/really-gavin/burrow/main/assets/burrow-icon.png",
+  "apps": [
+    {
+      "name": "Burrow",
+      "bundleIdentifier": "com.hammerandchisel.discord",
+      "developerName": "really-gavin",
+      "iconURL": "https://raw.githubusercontent.com/really-gavin/burrow/main/assets/burrow-icon.png",
+      "localizedDescription": "A client mod for Discord, based on Kettu (the continuation of Bunny).",
+      "subtitle": "A client mod for Discord",
+      "tintColor": "c8875a",
+      "versions": [],
+      "appPermissions": {}
+    },
+    {
+      "name": "Burrow (TestFlight)",
+      "bundleIdentifier": "com.hammerandchisel.discord.testflight",
+      "developerName": "really-gavin",
+      "iconURL": "https://raw.githubusercontent.com/really-gavin/burrow/main/assets/burrow-icon.png",
+      "localizedDescription": "Burrow on Discord TestFlight builds.",
+      "subtitle": "A client mod for Discord (TestFlight)",
+      "tintColor": "c8875a",
+      "versions": [],
+      "appPermissions": {}
+    }
+  ],
+  "news": []
+}
