@@ -1,8 +1,14 @@
 name: Build Validation
 
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "js/**"
+      - "**/*.md"
   pull_request:
     types: [opened, synchronize, reopened]
+  workflow_dispatch:
 
 jobs:
   build-check:
