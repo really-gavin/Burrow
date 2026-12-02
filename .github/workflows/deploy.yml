@@ -133,7 +133,13 @@ jobs:
 
       - name: Download Discord IPA
         run: |
+          # Turn Google Drive share links into direct downloads
+          if [[ "$IPA_URL" =~ drive\.google\.com/file/d/([^/?]+) ]] || [[ "$IPA_URL" =~ drive\.google\.com/.*[?\&]id=([^\&]+) ]]; then
+            IPA_URL="https://drive.usercontent.google.com/download?id=${BASH_REMATCH[1]}&export=download&confirm=t"
+            echo "Using Google Drive direct download"
+          fi
           curl -fL -o discord.ipa "$IPA_URL"
+          ls -lh discord.ipa
           unzip -l discord.ipa | grep -q 'Payload/Discord.app/' || { echo "::error::That link did not download a Discord IPA"; exit 1; }
         env:
           IPA_URL: ${{ github.event.inputs.ipa_url || inputs.ipa_url }}
