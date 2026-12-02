@@ -39,7 +39,7 @@ env:
 
 jobs:
   build-tweak:
-    runs-on: macos-15
+    runs-on: macos-15-intel
 
     env:
       DEB_DOWNLOADED: false
@@ -119,7 +119,7 @@ jobs:
 
   build-ipa:
     if: inputs.caller_workflow != 'ci'
-    runs-on: macos-15
+    runs-on: macos-15-intel
     needs: build-tweak
 
     steps:
@@ -188,7 +188,7 @@ jobs:
     if: |
       inputs.caller_workflow != 'ci' && 
       (github.event.inputs.release == 'true' || inputs.release == true)
-    runs-on: macos-15
+    runs-on: macos-15-intel
     needs: build-ipa
     permissions:
       contents: write
@@ -249,7 +249,7 @@ jobs:
       inputs.caller_workflow != 'ci' && 
       (github.event.inputs.release == 'true' || inputs.release == true)
     continue-on-error: true
-    runs-on: macos-15
+    runs-on: macos-15-intel
     needs: release-app
     steps:
       - name: Checkout code
