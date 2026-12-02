@@ -87,6 +87,35 @@ static BOOL DSTShouldInject(id owner, NSURL *url) {
 
 // JS -> native bridge (src/core/bridge.ts). Calls carrying our key are handled
 // natively; everything else is a genuine FileReader call.
+// Discord 355+: the bundle no longer goes through _loadScriptFromSource:, so run
+// Burrow's script synchronously in the new runtime, right before Discord's bundle.
+// `runtime` is a facebook::jsi::Runtime & (passed as a pointer at the ABI level).
+bool DSTEvaluateInRuntime(void *runtime, const void *bytes, size_t length, const char *url, char *error, size_t errorSize);
+
+@interface RCTHost : NSObject
+@end
+
+%hook RCTHost
+
+- (void)instance:(id)instance didInitializeRuntime:(void *)runtime {
+    if (instance && DSTShouldInject(instance, nil)) {
+        NSData *script = [DSTLoader.shared scriptForLaunch];
+        [DSTDiagnostics.shared recordHook:@"RCTHost" injectedBytes:script.length];
+        if (script) {
+            char error[512] = {0};
+            if (DSTEvaluateInRuntime(runtime, script.bytes, script.length,
+                                     DSTLoader.shared.scriptURL.absoluteString.UTF8String, error, sizeof error)) {
+                DSTLogNative(@"Ran Burrow's script in the new runtime (%lu bytes)", (unsigned long)script.length);
+            } else {
+                DSTLogNative(@"Running Burrow's script in the new runtime failed: %s", error);
+            }
+        }
+    }
+    %orig;
+}
+
+%end
+
 %hook RCTFileReaderModule
 
 - (void)readAsDataURL:(NSDictionary *)blob resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {

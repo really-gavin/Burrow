@@ -1,6 +1,6 @@
 {
   "name": "burrow",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "license": "GPL-3.0-or-later",
   "private": true,
   "description": "Burrow: a Discord iOS client mod (based on Distra) with Vendetta, Bunny, Enmity and Aliucord plugin support",

@@ -6,10 +6,11 @@ include $(THEOS)/makefiles/common.mk
 
 TWEAK_NAME = Distra
 
-Distra_FILES = $(wildcard Sources/*.x Sources/*.m) Sources/Generated/EmbeddedBundle.c Sources/Generated/EmbeddedBuiltins.S
+Distra_FILES = $(wildcard Sources/*.x Sources/*.m Sources/*.cpp) Vendor/jsi/jsi.cpp Sources/Generated/EmbeddedBundle.c Sources/Generated/EmbeddedBuiltins.S
 Distra_CFLAGS = -fobjc-arc -ISources -Wno-unused-function \
 	-DDISTRA_TWEAK_VERSION=\"$(THEOS_PACKAGE_BASE_VERSION)\" \
 	-DDISTRA_INSTALL_PREFIX=\"$(THEOS_PACKAGE_INSTALL_PREFIX)\"
+Distra_CCFLAGS = -std=c++20 -IVendor -fexceptions
 Distra_FRAMEWORKS = Foundation UIKit CoreImage CoreText Security
 Distra_LIBRARIES = sqlite3
 # Hooks use the ObjC runtime directly, so the dylib needs no Substrate/ElleKit
