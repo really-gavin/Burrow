@@ -1,0 +1,11 @@
+Package: com.reallygavin.burrow
+Name: Burrow
+Version: 0.1.3
+Architecture: iphoneos-arm
+Description: Discord client mod with Vendetta, Bunny, Enmity and Aliucord plugin support, themes, icon packs and more.
+Maintainer: really-gavin
+Author: really-gavin (based on Distra by OMetaVR)
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 15.0)
+Replaces: dev.discordia.tweak
+Conflicts: dev.discordia.tweak, dev.beefers.vendetta, app.enmity, io.github.pyoncord, mod.vendetta, dev.distra.tweak
